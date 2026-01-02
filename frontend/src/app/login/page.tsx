@@ -3,6 +3,9 @@
 import { useState } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+
+import axios from 'axios'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -13,11 +16,17 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError('')
     try {
       await login(email, password)
       router.push('/')
-    } catch (err) {
-      setError('Invalid email or password')
+    } catch (err: unknown) {
+      console.error('Login error:', err)
+      let message = 'Failed to connect to server'
+      if (axios.isAxiosError(err)) {
+        message = err.response?.data?.message || message
+      }
+      setError(message)
     }
   }
 
@@ -65,6 +74,12 @@ export default function LoginPage() {
             >
               Sign in
             </button>
+          </div>
+
+          <div className="text-center text-sm">
+            <Link href="/signup" className="font-medium text-indigo-600 hover:text-indigo-500">
+              Don't have an account? Sign up
+            </Link>
           </div>
         </form>
       </div>

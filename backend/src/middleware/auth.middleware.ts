@@ -3,18 +3,20 @@ import jwt from 'jsonwebtoken'
 import { JWT_SECRET } from '../lib/config.js'
 
 export async function authMiddleware(request: FastifyRequest, reply: FastifyReply) {
-  try {
-    const authHeader = request.headers.authorization
-    if (!authHeader) {
-      return reply.status(401).send({ message: 'Unauthorized' })
-    }
+  const authHeader = request.headers.authorization
+  
+  if (!authHeader) {
+    reply.status(401).send({ message: 'Unauthorized: No token provided' })
+    return
+  }
 
+  try {
     const token = authHeader.replace('Bearer ', '')
     const decoded = jwt.verify(token, JWT_SECRET) as { userId: string }
-    
     request.user = decoded
   } catch (err) {
-    return reply.status(401).send({ message: 'Unauthorized' })
+    reply.status(401).send({ message: 'Unauthorized: Invalid token' })
+    return
   }
 }
 

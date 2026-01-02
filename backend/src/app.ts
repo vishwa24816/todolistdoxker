@@ -1,5 +1,6 @@
 import 'dotenv/config'
 import fastify from 'fastify'
+import cors from '@fastify/cors'
 import type { TaskStatus } from '@taskboard/shared'
 import { authRoutes } from './modules/auth/auth.routes.js'
 import { taskRoutes } from './modules/tasks/tasks.routes.js'
@@ -11,10 +12,29 @@ export function buildApp() {
     logger: true,
   })
 
+  app.register(cors, {
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+  })
+
   app.register(setupWS)
 
   app.register(authRoutes, { prefix: '/auth' })
   app.register(taskRoutes, { prefix: '/tasks' })
+
+  app.setErrorHandler((error, request, reply) => {
+    app.log.error(error)
+    if (error.statusCode) {
+      return reply.status(error.statusCode).send({
+        message: error.message,
+        code: error.code,
+      })
+    }
+    return reply.status(500).send({
+      message: 'Internal Server Error',
+    })
+  })
 
   app.get('/health', async () => {
     const status: TaskStatus = 'DONE'

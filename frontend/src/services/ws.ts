@@ -1,7 +1,9 @@
-export type WSEvent = {
-  event: 'TASK_CREATED' | 'TASK_UPDATED' | 'TASK_DELETED'
-  data: any
-}
+import { Task } from '@taskboard/shared'
+
+export type WSEvent = 
+  | { event: 'TASK_CREATED'; data: Task }
+  | { event: 'TASK_UPDATED'; data: Task }
+  | { event: 'TASK_DELETED'; data: { id: string } }
 
 export class WSClient {
   private socket: WebSocket | null = null
@@ -36,5 +38,5 @@ export class WSClient {
   }
 }
 
-const wsUrl = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8080/ws'
+const wsUrl = process.env.NEXT_PUBLIC_WS_URL || 'ws://127.0.0.1:8080/ws'
 export const wsClient = new WSClient(wsUrl)

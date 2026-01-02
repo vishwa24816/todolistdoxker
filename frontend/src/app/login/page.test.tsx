@@ -46,7 +46,10 @@ describe('LoginPage', () => {
   })
 
   it('shows error on failure', async () => {
-    login.mockRejectedValueOnce(new Error('fail'))
+    const error: any = new Error('fail')
+    error.isAxiosError = true
+    error.response = { data: { message: 'Invalid email or password' } }
+    login.mockRejectedValueOnce(error)
     render(<LoginPage />)
 
     fireEvent.change(screen.getByPlaceholderText(/Email address/i), { target: { value: 'test@example.com' } })
