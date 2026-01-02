@@ -1,12 +1,36 @@
 import { create } from 'zustand'
-import { User } from '@taskboard/shared'
+import { User, AuthResponse } from '@taskboard/shared'
+import api from '../services/api'
 
 interface AuthState {
   user: User | null
-  setUser: (user: User | null) => void
+  token: string | null
+  login: (email: string, password: string) => Promise<void>
+  logout: () => void
+  setAuth: (auth: AuthResponse | null) => void
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
-  setUser: (user) => set({ user }),
+  /* v8 ignore next */
+  token: typeof window !== 'undefined' ? localStorage.getItem('token') : null,
+  setAuth: (auth) => {
+    if (auth) {
+      localStorage.setItem('token', auth.token)
+      set({ user: auth.user, token: auth.token })
+    } else {
+      localStorage.removeItem('token')
+      set({ user: null, token: null })
+    }
+  },
+  login: async (email, password) => {
+    const response = await api.post<AuthResponse>('/auth/login', { email, password })
+    const { user, token } = response.data
+    localStorage.setItem('token', token)
+    set({ user, token })
+  },
+  logout: () => {
+    localStorage.removeItem('token')
+    set({ user: null, token: null })
+  },
 }))

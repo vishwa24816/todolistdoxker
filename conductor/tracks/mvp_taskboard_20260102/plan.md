@@ -8,9 +8,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Infrastructure' (Protocol in workflow.md)
 
 ## Phase 2: Authentication System
-- [ ] Task: Implement backend JWT login endpoint and middleware
-- [ ] Task: Implement frontend Auth store and login page
-- [ ] Task: Implement route protection and unauthenticated redirection
+- [x] Task: Implement backend JWT login endpoint and middleware
+- [x] Task: Implement frontend Auth store and login page
+- [x] Task: Implement route protection and unauthenticated redirection
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Authentication System' (Protocol in workflow.md)
 
 ## Phase 3: Core Task CRUD & Database
