@@ -1,0 +1,41 @@
+# Plan: MVP Real-Time Collaborative Task Board
+
+## Phase 1: Project Scaffolding & Infrastructure
+- [ ] Task: Initialize Next.js frontend with Tailwind and Zustand
+- [ ] Task: Initialize Fastify backend with TypeScript and Prisma
+- [ ] Task: Set up Docker Compose for PostgreSQL and Redis
+- [ ] Task: Configure shared TypeScript types between frontend and backend
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Infrastructure' (Protocol in workflow.md)
+
+## Phase 2: Authentication System
+- [ ] Task: Implement backend JWT login endpoint and middleware
+- [ ] Task: Implement frontend Auth store and login page
+- [ ] Task: Implement route protection and unauthenticated redirection
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Authentication System' (Protocol in workflow.md)
+
+## Phase 3: Core Task CRUD & Database
+- [ ] Task: Define Prisma schema for Tasks (title, description, status, priority)
+- [ ] Task: Implement backend REST API for Task CRUD (GET, POST, PUT, DELETE)
+- [ ] Task: Implement Redis caching for the GET /tasks endpoint
+- [ ] Task: Implement frontend Task store with basic API integration
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Core Task CRUD & Database' (Protocol in workflow.md)
+
+## Phase 4: Kanban UI & Optimistic Updates
+- [ ] Task: Build Kanban board UI with 3 columns using Tailwind
+- [ ] Task: Implement drag-and-drop or status update interactions
+- [ ] Task: Implement Optimistic UI updates in the Zustand store
+- [ ] Task: Implement error rollback for failed optimistic updates
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Kanban UI & Optimistic Updates' (Protocol in workflow.md)
+
+## Phase 5: Real-Time Sync & WebSocket Integration
+- [ ] Task: Set up WebSocket server in Fastify
+- [ ] Task: Emit WebSocket events from backend on task mutations
+- [ ] Task: Implement WebSocket client in frontend to listen for updates
+- [ ] Task: Implement incremental Zustand store updates from WS events
+- [ ] Task: Conductor - User Manual Verification 'Phase 5: Real-Time Sync & WebSocket Integration' (Protocol in workflow.md)
+
+## Phase 6: Offline Support & Polishing
+- [ ] Task: Implement offline detection and UI warning
+- [ ] Task: Implement action queuing for offline mutations
+- [ ] Task: Implement final UI polishing and Dark Mode
+- [ ] Task: Conductor - User Manual Verification 'Phase 6: Offline Support & Polishing' (Protocol in workflow.md)
