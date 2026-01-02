@@ -13,12 +13,12 @@
 - [x] Task: Implement route protection and unauthenticated redirection
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Authentication System' (Protocol in workflow.md)
 
-## Phase 3: Core Task CRUD & Database
+## Phase 3: Core Task CRUD & Database [checkpoint: 388a03f]
 - [x] Task: Define Prisma schema for Tasks (title, description, status, priority)
 - [x] Task: Implement backend REST API for Task CRUD (GET, POST, PUT, DELETE)
 - [x] Task: Implement Redis caching for the GET /tasks endpoint
 - [x] Task: Implement frontend Task store with basic API integration
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Core Task CRUD & Database' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Core Task CRUD & Database' (Protocol in workflow.md)
 
 ## Phase 4: Kanban UI & Optimistic Updates
 - [ ] Task: Build Kanban board UI with 3 columns using Tailwind
