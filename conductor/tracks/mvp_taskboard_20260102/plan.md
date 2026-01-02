@@ -21,10 +21,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Core Task CRUD & Database' (Protocol in workflow.md)
 
 ## Phase 4: Kanban UI & Optimistic Updates
-- [ ] Task: Build Kanban board UI with 3 columns using Tailwind
-- [ ] Task: Implement drag-and-drop or status update interactions
-- [ ] Task: Implement Optimistic UI updates in the Zustand store
-- [ ] Task: Implement error rollback for failed optimistic updates
+- [x] Task: Build Kanban board UI with 3 columns using Tailwind
+- [x] Task: Implement drag-and-drop or status update interactions
+- [x] Task: Implement Optimistic UI updates in the Zustand store
+- [x] Task: Implement error rollback for failed optimistic updates
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Kanban UI & Optimistic Updates' (Protocol in workflow.md)
 
 ## Phase 5: Real-Time Sync & WebSocket Integration

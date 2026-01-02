@@ -26,32 +26,54 @@ export const useTaskStore = create<TaskState>((set, get) => ({
     }
   },
   createTask: async (title, description, priority) => {
-    set({ isLoading: true, error: null })
+    const tempId = `temp-${Date.now()}`
+    const newTask: Task = {
+      id: tempId,
+      title,
+      description,
+      priority: priority || 'MEDIUM',
+      status: 'TODO',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    }
+
+    const previousTasks = get().tasks
+    set({ tasks: [newTask, ...previousTasks] })
+
     try {
       const response = await api.post<Task>('/tasks', { title, description, priority })
-      set({ tasks: [response.data, ...get().tasks], isLoading: false })
+      set({
+        tasks: get().tasks.map((t) => (t.id === tempId ? response.data : t)),
+      })
     } catch (err) {
-      set({ error: 'Failed to create task', isLoading: false })
+      set({ tasks: previousTasks, error: 'Failed to create task' })
     }
   },
   updateTask: async (id, updates) => {
+    const previousTasks = get().tasks
+    set({
+      tasks: previousTasks.map((t) => (t.id === id ? { ...t, ...updates } : t)),
+    })
+
     try {
       const response = await api.put<Task>(`/tasks/${id}`, updates)
       set({
         tasks: get().tasks.map((t) => (t.id === id ? response.data : t)),
       })
     } catch (err) {
-      set({ error: 'Failed to update task' })
+      set({ tasks: previousTasks, error: 'Failed to update task' })
     }
   },
   deleteTask: async (id) => {
+    const previousTasks = get().tasks
+    set({
+      tasks: previousTasks.filter((t) => t.id !== id),
+    })
+
     try {
       await api.delete(`/tasks/${id}`)
-      set({
-        tasks: get().tasks.filter((t) => t.id !== id),
-      })
     } catch (err) {
-      set({ error: 'Failed to delete task' })
+      set({ tasks: previousTasks, error: 'Failed to delete task' })
     }
   },
 }))

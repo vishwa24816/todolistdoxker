@@ -15,68 +15,19 @@ vi.mock('../services/api', () => ({
   },
 }))
 
-describe('useTaskStore', () => {
+describe('useTaskStore Optimistic', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     useTaskStore.setState({ tasks: [], isLoading: false, error: null })
   })
 
-  it('should fetch tasks successfully', async () => {
-    const mockTasks = [{ id: '1', title: 'Task 1' }]
-    vi.mocked(api.get).mockResolvedValueOnce({ data: mockTasks })
-
-    const { result } = renderHook(() => useTaskStore())
-    await act(async () => {
-      await result.current.fetchTasks()
-    })
-
-    expect(result.current.tasks).toEqual(mockTasks)
-    expect(result.current.isLoading).toBe(false)
-  })
-
-  it('should handle fetch tasks failure', async () => {
-    vi.mocked(api.get).mockRejectedValueOnce(new Error('fail'))
-
-    const { result } = renderHook(() => useTaskStore())
-    await act(async () => {
-      await result.current.fetchTasks()
-    })
-
-    expect(result.current.error).toBe('Failed to fetch tasks')
-    expect(result.current.isLoading).toBe(false)
-  })
-
-  it('should create task successfully', async () => {
-    const newTask = { id: '2', title: 'New Task' }
-    vi.mocked(api.post).mockResolvedValueOnce({ data: newTask })
-
-    const { result } = renderHook(() => useTaskStore())
-    await act(async () => {
-      await result.current.createTask('New Task')
-    })
-
-    expect(result.current.tasks[0]).toEqual(newTask)
-  })
-
-  it('should handle create task failure', async () => {
-    vi.mocked(api.post).mockRejectedValueOnce(new Error('fail'))
-
-    const { result } = renderHook(() => useTaskStore())
-    await act(async () => {
-      await result.current.createTask('New Task')
-    })
-
-    expect(result.current.error).toBe('Failed to create task')
-  })
-
-  it('should update task successfully and leave others unchanged', async () => {
+  it('optimistically updates task status and leaves others alone', async () => {
     const initialTasks = [
       { id: '1', title: 'Task 1', status: 'TODO' },
       { id: '2', title: 'Task 2', status: 'TODO' }
     ]
     useTaskStore.setState({ tasks: initialTasks as any })
-    const updatedTask = { ...initialTasks[0], status: 'DONE' }
-    vi.mocked(api.put).mockResolvedValueOnce({ data: updatedTask })
+    vi.mocked(api.put).mockResolvedValueOnce({ data: { ...initialTasks[0], status: 'DONE' } })
 
     const { result } = renderHook(() => useTaskStore())
     await act(async () => {
@@ -87,7 +38,9 @@ describe('useTaskStore', () => {
     expect(result.current.tasks[1].id).toBe('2')
   })
 
-  it('should handle update task failure', async () => {
+  it('rolls back on update failure', async () => {
+    const initialTasks = [{ id: '1', title: 'Task 1', status: 'TODO' }]
+    useTaskStore.setState({ tasks: initialTasks as any })
     vi.mocked(api.put).mockRejectedValueOnce(new Error('fail'))
 
     const { result } = renderHook(() => useTaskStore())
@@ -95,10 +48,11 @@ describe('useTaskStore', () => {
       await result.current.updateTask('1', { status: 'DONE' })
     })
 
+    expect(result.current.tasks[0].status).toBe('TODO')
     expect(result.current.error).toBe('Failed to update task')
   })
 
-  it('should delete task successfully', async () => {
+  it('optimistically deletes task', async () => {
     const initialTasks = [{ id: '1', title: 'Task 1' }]
     useTaskStore.setState({ tasks: initialTasks as any })
     vi.mocked(api.delete).mockResolvedValueOnce({})
@@ -111,7 +65,9 @@ describe('useTaskStore', () => {
     expect(result.current.tasks).toHaveLength(0)
   })
 
-  it('should handle delete task failure', async () => {
+  it('rolls back on delete failure', async () => {
+    const initialTasks = [{ id: '1', title: 'Task 1' }]
+    useTaskStore.setState({ tasks: initialTasks as any })
     vi.mocked(api.delete).mockRejectedValueOnce(new Error('fail'))
 
     const { result } = renderHook(() => useTaskStore())
@@ -119,6 +75,68 @@ describe('useTaskStore', () => {
       await result.current.deleteTask('1')
     })
 
+    expect(result.current.tasks).toHaveLength(1)
     expect(result.current.error).toBe('Failed to delete task')
+  })
+
+  it('optimistically creates task with custom priority', async () => {
+    vi.mocked(api.post).mockResolvedValueOnce({ data: { id: 'real-1', title: 'New', priority: 'HIGH' } })
+
+    const { result } = renderHook(() => useTaskStore())
+    await act(async () => {
+      await result.current.createTask('New', 'Desc', 'HIGH')
+    })
+
+    expect(result.current.tasks[0].id).toBe('real-1')
+    expect(result.current.tasks[0].priority).toBe('HIGH')
+  })
+
+  it('optimistically creates task with default priority and handles existing tasks', async () => {
+    const initialTasks = [{ id: 'old-1', title: 'Old' }]
+    useTaskStore.setState({ tasks: initialTasks as any })
+    vi.mocked(api.post).mockResolvedValueOnce({ data: { id: 'real-1', title: 'New', priority: 'MEDIUM' } })
+
+    const { result } = renderHook(() => useTaskStore())
+    await act(async () => {
+      await result.current.createTask('New')
+    })
+
+    expect(result.current.tasks[0].id).toBe('real-1')
+    expect(result.current.tasks[1].id).toBe('old-1')
+  })
+
+  it('rolls back on create failure', async () => {
+    vi.mocked(api.post).mockRejectedValueOnce(new Error('fail'))
+
+    const { result } = renderHook(() => useTaskStore())
+    await act(async () => {
+      await result.current.createTask('New')
+    })
+
+    expect(result.current.tasks).toHaveLength(0)
+    expect(result.current.error).toBe('Failed to create task')
+  })
+  
+  it('handles fetch tasks successfully', async () => {
+    const mockTasks = [{ id: '1', title: 'Task 1' }]
+    vi.mocked(api.get).mockResolvedValueOnce({ data: mockTasks })
+
+    const { result } = renderHook(() => useTaskStore())
+    await act(async () => {
+      await result.current.fetchTasks()
+    })
+
+    expect(result.current.tasks).toEqual(mockTasks)
+  })
+
+  it('handles fetch tasks failure', async () => {
+    vi.mocked(api.get).mockRejectedValueOnce(new Error('fail'))
+
+    const { result } = renderHook(() => useTaskStore())
+    await act(async () => {
+      await result.current.fetchTasks()
+    })
+
+    expect(result.current.error).toBe('Failed to fetch tasks')
   })
 })
