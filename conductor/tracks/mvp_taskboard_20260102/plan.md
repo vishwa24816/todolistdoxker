@@ -1,10 +1,10 @@
 # Plan: MVP Real-Time Collaborative Task Board
 
 ## Phase 1: Project Scaffolding & Infrastructure
-- [ ] Task: Initialize Next.js frontend with Tailwind and Zustand
-- [ ] Task: Initialize Fastify backend with TypeScript and Prisma
-- [ ] Task: Set up Docker Compose for PostgreSQL and Redis
-- [ ] Task: Configure shared TypeScript types between frontend and backend
+- [x] Task: Initialize Next.js frontend with Tailwind and Zustand
+- [x] Task: Initialize Fastify backend with TypeScript and Prisma
+- [x] Task: Set up Docker Compose for PostgreSQL and Redis
+- [x] Task: Configure shared TypeScript types between frontend and backend
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Infrastructure' (Protocol in workflow.md)
 
 ## Phase 2: Authentication System
