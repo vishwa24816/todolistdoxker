@@ -15,11 +15,14 @@ describe('KanbanBoard', () => {
   })
 
   it('renders loading state', () => {
-    vi.mocked(useTaskStore).mockReturnValue({
-      tasks: [],
-      fetchTasks,
-      isLoading: true,
-    } as any)
+    vi.mocked(useTaskStore).mockImplementation((selector: any) => {
+      const state = {
+        tasks: [],
+        fetchTasks,
+        isLoading: true,
+      }
+      return selector ? selector(state) : state
+    })
 
     render(<KanbanBoard />)
     expect(screen.getByText(/Loading tasks.../i)).toBeInTheDocument()
@@ -30,11 +33,14 @@ describe('KanbanBoard', () => {
       { id: '1', title: 'Task 1', status: 'TODO', priority: 'MEDIUM' },
       { id: '2', title: 'Task 2', status: 'IN_PROGRESS', priority: 'HIGH' },
     ]
-    vi.mocked(useTaskStore).mockReturnValue({
-      tasks,
-      fetchTasks,
-      isLoading: false,
-    } as any)
+    vi.mocked(useTaskStore).mockImplementation((selector: any) => {
+      const state = {
+        tasks,
+        fetchTasks,
+        isLoading: false,
+      }
+      return selector ? selector(state) : state
+    })
 
     render(<KanbanBoard />)
     expect(screen.getByText(/To Do \(1\)/i)).toBeInTheDocument()
@@ -48,11 +54,14 @@ describe('KanbanBoard', () => {
     const tasks = [
       { id: '1', title: 'No Desc', status: 'TODO', priority: 'LOW' },
     ]
-    vi.mocked(useTaskStore).mockReturnValue({
-      tasks,
-      fetchTasks,
-      isLoading: false,
-    } as any)
+    vi.mocked(useTaskStore).mockImplementation((selector: any) => {
+      const state = {
+        tasks,
+        fetchTasks,
+        isLoading: false,
+      }
+      return selector ? selector(state) : state
+    })
 
     render(<KanbanBoard />)
     expect(screen.getByText('No Desc')).toBeInTheDocument()
@@ -61,12 +70,15 @@ describe('KanbanBoard', () => {
   it('updates task status on change', async () => {
     const tasks = [{ id: '1', title: 'Task 1', status: 'TODO', priority: 'MEDIUM' }]
     const updateTask = vi.fn()
-    vi.mocked(useTaskStore).mockReturnValue({
-      tasks,
-      fetchTasks,
-      updateTask,
-      isLoading: false,
-    } as any)
+    vi.mocked(useTaskStore).mockImplementation((selector: any) => {
+      const state = {
+        tasks,
+        fetchTasks,
+        updateTask,
+        isLoading: false,
+      }
+      return selector ? selector(state) : state
+    })
 
     render(<KanbanBoard />)
     

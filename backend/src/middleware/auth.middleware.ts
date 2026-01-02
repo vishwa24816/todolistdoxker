@@ -1,6 +1,6 @@
-import { FastifyReply, FastifyRequest } from 'fastify'
+import type { FastifyReply, FastifyRequest } from 'fastify'
 import jwt from 'jsonwebtoken'
-import { JWT_SECRET } from '../lib/config'
+import { JWT_SECRET } from '../lib/config.js'
 
 export async function authMiddleware(request: FastifyRequest, reply: FastifyReply) {
   try {

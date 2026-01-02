@@ -1,14 +1,17 @@
 import 'dotenv/config'
 import fastify from 'fastify'
-import { TaskStatus } from '@taskboard/shared'
-import { authRoutes } from './modules/auth/auth.routes'
-import { taskRoutes } from './modules/tasks/tasks.routes'
-import { authMiddleware } from './middleware/auth.middleware'
+import type { TaskStatus } from '@taskboard/shared'
+import { authRoutes } from './modules/auth/auth.routes.js'
+import { taskRoutes } from './modules/tasks/tasks.routes.js'
+import { authMiddleware } from './middleware/auth.middleware.js'
+import setupWS from './lib/ws.js'
 
 export function buildApp() {
   const app = fastify({
     logger: true,
   })
+
+  app.register(setupWS)
 
   app.register(authRoutes, { prefix: '/auth' })
   app.register(taskRoutes, { prefix: '/tasks' })

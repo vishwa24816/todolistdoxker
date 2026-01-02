@@ -18,7 +18,10 @@ describe('LoginPage', () => {
 
   beforeEach(() => {
     vi.mocked(useRouter).mockReturnValue({ push } as any)
-    vi.mocked(useAuthStore).mockImplementation((selector: any) => selector({ login }))
+    vi.mocked(useAuthStore).mockImplementation((selector: any) => {
+      const state = { login }
+      return selector ? selector(state) : state
+    })
   })
 
   it('renders login form', () => {

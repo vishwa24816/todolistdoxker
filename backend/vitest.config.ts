@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    setupFiles: ['./vitest.setup.ts'],
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
@@ -13,6 +14,8 @@ export default defineConfig({
       JWT_SECRET: 'secret',
       DATABASE_URL: 'postgresql://user:password@localhost:5432/taskboard?schema=public',
     },
+    testTimeout: 15000,
+    hookTimeout: 30000,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

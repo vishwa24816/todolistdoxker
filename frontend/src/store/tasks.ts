@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { Task, TaskStatus, TaskPriority } from '@taskboard/shared'
 import api from '../services/api'
+import { wsClient, WSEvent } from '../services/ws'
 
 interface TaskState {
   tasks: Task[]
@@ -10,6 +11,7 @@ interface TaskState {
   createTask: (title: string, description?: string, priority?: TaskPriority) => Promise<void>
   updateTask: (id: string, updates: Partial<Task>) => Promise<void>
   deleteTask: (id: string) => Promise<void>
+  initWS: () => () => void
 }
 
 export const useTaskStore = create<TaskState>((set, get) => ({
@@ -75,5 +77,31 @@ export const useTaskStore = create<TaskState>((set, get) => ({
     } catch (err) {
       set({ tasks: previousTasks, error: 'Failed to delete task' })
     }
+  },
+  initWS: () => {
+    wsClient.connect((event: WSEvent) => {
+      const { tasks } = get()
+      switch (event.event) {
+        case 'TASK_CREATED':
+          if (!tasks.some((t) => t.id === event.data.id)) {
+            set({ tasks: [event.data, ...tasks] })
+          }
+          break
+        case 'TASK_UPDATED':
+          set({
+            tasks: tasks.map((t) => (t.id === event.data.id ? event.data : t)),
+          })
+          break
+        case 'TASK_DELETED':
+          set({
+            tasks: tasks.filter((t) => t.id !== event.data.id),
+          })
+          break
+        default:
+          break
+      }
+    })
+
+    return () => wsClient.disconnect()
   },
 }))

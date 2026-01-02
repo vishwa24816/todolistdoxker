@@ -1,7 +1,8 @@
-import { FastifyInstance } from 'fastify'
+import type { FastifyInstance } from 'fastify'
 import jwt from 'jsonwebtoken'
 import { z } from 'zod'
-import { JWT_SECRET } from '../../lib/config'
+import prisma from '../../lib/prisma.js'
+import { JWT_SECRET } from '../../lib/config.js'
 
 const loginSchema = z.object({
   email: z.string().email(),

@@ -1,7 +1,8 @@
-import { FastifyInstance } from 'fastify'
-import prisma from '../../lib/prisma'
-import redis from '../../lib/redis'
-import { authMiddleware } from '../../middleware/auth.middleware'
+import type { FastifyInstance } from 'fastify'
+import prisma from '../../lib/prisma.js'
+import redis from '../../lib/redis.js'
+import { broadcast } from '../../lib/ws.js'
+import { authMiddleware } from '../../middleware/auth.middleware.js'
 import { z } from 'zod'
 
 const createTaskSchema = z.object({
@@ -49,6 +50,7 @@ export async function taskRoutes(app: FastifyInstance) {
     })
 
     await redis.del(getCacheKey(request.user.userId))
+    broadcast('TASK_CREATED', task)
     return reply.status(201).send(task)
   })
 
@@ -66,6 +68,7 @@ export async function taskRoutes(app: FastifyInstance) {
         data: result.data,
       })
       await redis.del(getCacheKey(request.user.userId))
+      broadcast('TASK_UPDATED', task)
       return task
     } catch (err) {
       return reply.status(404).send({ message: 'Task not found' })
@@ -80,6 +83,7 @@ export async function taskRoutes(app: FastifyInstance) {
         where: { id, userId: request.user.userId },
       })
       await redis.del(getCacheKey(request.user.userId))
+      broadcast('TASK_DELETED', { id })
       return reply.status(204).send()
     } catch (err) {
       return reply.status(404).send({ message: 'Task not found' })
