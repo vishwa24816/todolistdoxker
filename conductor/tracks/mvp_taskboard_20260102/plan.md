@@ -27,7 +27,7 @@
 - [x] Task: Implement error rollback for failed optimistic updates
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Kanban UI & Optimistic Updates' (Protocol in workflow.md)
 
-## Phase 5: Real-Time Sync & WebSocket Integration [checkpoint: pending]
+## Phase 5: Real-Time Sync & WebSocket Integration [checkpoint: d8aa2f6]
 - [x] Task: Set up WebSocket server in Fastify
 - [x] Task: Emit WebSocket events from backend on task mutations
 - [x] Task: Implement WebSocket client in frontend to listen for updates
@@ -35,7 +35,8 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 5: Real-Time Sync & WebSocket Integration' (Protocol in workflow.md)
 
 ## Phase 6: Offline Support & Polishing
-- [ ] Task: Implement offline detection and UI warning
-- [ ] Task: Implement action queuing for offline mutations
-- [ ] Task: Implement final UI polishing and Dark Mode
+- [x] Task: Implement offline detection and UI warning
+- [x] Task: Implement action queuing for offline mutations
+- [x] Task: Implement final UI polishing and Dark Mode
+- [x] Task: Conductor - User Manual Verification 'Phase 6: Offline Support & Polishing' (Protocol in workflow.md)
 - [ ] Task: Conductor - User Manual Verification 'Phase 6: Offline Support & Polishing' (Protocol in workflow.md)

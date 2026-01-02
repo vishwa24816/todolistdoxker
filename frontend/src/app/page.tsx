@@ -6,6 +6,7 @@ import KanbanBoard from '@/components/KanbanBoard'
 import { useTaskStore } from '@/store/tasks'
 import { useAuthStore } from '@/store/auth'
 import CreateTaskModal from '@/components/CreateTaskModal'
+import OfflineWarning from '@/components/OfflineWarning'
 
 export default function Home() {
   const initWS = useTaskStore((state) => state.initWS)
@@ -19,6 +20,7 @@ export default function Home() {
   return (
     <ProtectedRoute>
       <div className="flex h-screen flex-col bg-gray-50 text-black">
+        <OfflineWarning />
         <header className="flex h-16 items-center justify-between border-b bg-white px-6 shadow-sm">
           <h1 className="text-xl font-bold text-indigo-600">Collaborative Task Board</h1>
           <div className="flex items-center gap-4">
