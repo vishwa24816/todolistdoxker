@@ -14,10 +14,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Authentication System' (Protocol in workflow.md)
 
 ## Phase 3: Core Task CRUD & Database
-- [ ] Task: Define Prisma schema for Tasks (title, description, status, priority)
-- [ ] Task: Implement backend REST API for Task CRUD (GET, POST, PUT, DELETE)
-- [ ] Task: Implement Redis caching for the GET /tasks endpoint
-- [ ] Task: Implement frontend Task store with basic API integration
+- [x] Task: Define Prisma schema for Tasks (title, description, status, priority)
+- [x] Task: Implement backend REST API for Task CRUD (GET, POST, PUT, DELETE)
+- [x] Task: Implement Redis caching for the GET /tasks endpoint
+- [x] Task: Implement frontend Task store with basic API integration
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Core Task CRUD & Database' (Protocol in workflow.md)
 
 ## Phase 4: Kanban UI & Optimistic Updates

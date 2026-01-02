@@ -2,6 +2,7 @@ import 'dotenv/config'
 import fastify from 'fastify'
 import { TaskStatus } from '@taskboard/shared'
 import { authRoutes } from './modules/auth/auth.routes'
+import { taskRoutes } from './modules/tasks/tasks.routes'
 import { authMiddleware } from './middleware/auth.middleware'
 
 export function buildApp() {
@@ -10,6 +11,7 @@ export function buildApp() {
   })
 
   app.register(authRoutes, { prefix: '/auth' })
+  app.register(taskRoutes, { prefix: '/tasks' })
 
   app.get('/health', async () => {
     const status: TaskStatus = 'DONE'
